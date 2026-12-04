@@ -1,7 +1,34 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ラウンジ当番表</title>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラウンジ当番表</title>
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><meta name="apple-mobile-web-app-title" content="ラウンジ当番">
-<style>html,body{margin:0;height:100%;background:#f1efeb}iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}</style></head>
-<body><iframe id="f" title="ラウンジ当番表"></iframe>
-<script>(function(){var APP='https://script.google.com/macros/s/AKfycbz9FYnpDYFHfdJedXvVAsPw_u9Bue45gtPy-URL5E8m0sjuS87XhPyKPFoADW0QjvIq/exec';
-var k=(new URLSearchParams(location.search).get('k')||'').replace(/[^a-z0-9]/gi,'').slice(0,40);
-document.getElementById('f').src=APP+(k?'?k='+k:'');})();</script></body></html>
+<style>
+html,body{margin:0;height:100%;background:#f1efeb}
+iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f1efeb;color:#c8371e;font:700 17px/1.5 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;transition:opacity .4s;z-index:2}
+#ld img{width:132px;height:132px;transform-origin:50% 18%;animation:sw 1.6s ease-in-out infinite}
+#ld p{margin:0;letter-spacing:.08em}
+#ld.out{opacity:0;pointer-events:none}
+@keyframes sw{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){#ld img{animation:none}}
+</style>
+</head>
+<body>
+<div id="ld" role="status"><img src="icon.png" alt=""><p>読み込み中…</p></div>
+<iframe id="f" title="ラウンジ当番表"></iframe>
+<script>
+(function(){
+  var APP = 'https://script.google.com/macros/s/AKfycbz9FYnpDYFHfdJedXvVAsPw_u9Bue45gtPy-URL5E8m0sjuS87XhPyKPFoADW0QjvIq/exec';
+  var k = (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+  var f = document.getElementById('f'), ld = document.getElementById('ld');
+  function done(){ ld.className = 'out'; setTimeout(function(){ ld.style.display = 'none'; }, 500); }
+  f.addEventListener('load', done);
+  setTimeout(done, 30000);
+  f.src = APP + (k ? '?k=' + k : '');
+})();
+</script>
+</body>
+</html>
